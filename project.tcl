@@ -35,8 +35,11 @@
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CalPlateauThreshold_US.v"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/laccp/laccp/CalcCalibDelay.v"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/laccp/laccp/CalcFineLantency_US.v"
-#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8RxImpl.v"
-#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8TxImpl_verilog.v"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8RxImpl_US_verilog.v"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8TxImpl_US_verilog.v"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/DynamicReAdjust.v"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/DynamicReAdjust_US.v"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/IserdesBitslip.v"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/SiTCP_Netlist_for_Artix_UltraScalePlus/SiTCP_XCAUP_32K_BBT_V110.V"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/SiTCP_Netlist_for_Artix_UltraScalePlus/TIMER.v"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/SiTCP_Netlist_for_Artix_UltraScalePlus/WRAP_SiTCP_GMII_XCAUP_32K.V"
@@ -64,14 +67,15 @@
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmTxEncoder.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmTxImpl.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8TxImpl.vhd"
-#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8TxImpl_7s.vhd"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8TxImpl_US.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmTx.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CbtTx.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmRxDecoder.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmRxImpl.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmRx.vhd"
-#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8RxImpl_7s.vhd"
-#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmRx_7s.vhd"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8RxImpl_US.vhd"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CdcmRx_US.vhd"
+#    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/Cdcm8RxImpl.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CbtRx.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/mikumari/cbt/CbtLane.vhd"
 #    "/home/hamada/K_PRO/firmware/firmware_github20251010_4/after/Intermediate_US/hdl/main/DelayGen.vhd"
@@ -140,8 +144,11 @@ proc checkRequiredFiles { origin_dir} {
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CalPlateauThreshold_US.v"]"\
  "[file normalize "$origin_dir/hdl/laccp/laccp/CalcCalibDelay.v"]"\
  "[file normalize "$origin_dir/hdl/laccp/laccp/CalcFineLantency_US.v"]"\
- "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl.v"]"\
- "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_verilog.v"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_US_verilog.v"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_US_verilog.v"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/DynamicReAdjust.v"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/DynamicReAdjust_US.v"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/IserdesBitslip.v"]"\
  "[file normalize "$origin_dir/SiTCP_Netlist_for_Artix_UltraScalePlus/SiTCP_XCAUP_32K_BBT_V110.V"]"\
  "[file normalize "$origin_dir/SiTCP_Netlist_for_Artix_UltraScalePlus/TIMER.v"]"\
  "[file normalize "$origin_dir/SiTCP_Netlist_for_Artix_UltraScalePlus/WRAP_SiTCP_GMII_XCAUP_32K.V"]"\
@@ -169,14 +176,15 @@ proc checkRequiredFiles { origin_dir} {
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmTxEncoder.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmTxImpl.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl.vhd"]"\
- "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_7s.vhd"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_US.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmTx.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CbtTx.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmRxDecoder.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmRxImpl.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmRx.vhd"]"\
- "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_7s.vhd"]"\
- "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmRx_7s.vhd"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_US.vhd"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/CdcmRx_US.vhd"]"\
+ "[file normalize "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CbtRx.vhd"]"\
  "[file normalize "$origin_dir/hdl/mikumari/cbt/CbtLane.vhd"]"\
  "[file normalize "$origin_dir/hdl/main/DelayGen.vhd"]"\
@@ -228,7 +236,6 @@ proc checkRequiredFiles { origin_dir} {
  "[file normalize "$origin_dir/constrs/pins.xdc"]"\
  "[file normalize "$origin_dir/constrs/timing.xdc"]"\
  "[file normalize "$origin_dir/constrs/impl.xdc"]"\
- "[file normalize "$origin_dir/constrs/debug.xdc"]"\
  "[file normalize "$origin_dir/constrs/gig_ethernet_pcs_pma_SFP2_example_design.xdc"]"\
   ]
   foreach ifile $files {
@@ -387,8 +394,11 @@ set files [list \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CalPlateauThreshold_US.v"] \
  [file normalize "${origin_dir}/hdl/laccp/laccp/CalcCalibDelay.v"] \
  [file normalize "${origin_dir}/hdl/laccp/laccp/CalcFineLantency_US.v"] \
- [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8RxImpl.v"] \
- [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8TxImpl_verilog.v"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8RxImpl_US_verilog.v"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8TxImpl_US_verilog.v"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/DynamicReAdjust.v"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/DynamicReAdjust_US.v"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/IserdesBitslip.v"] \
  [file normalize "${origin_dir}/SiTCP_Netlist_for_Artix_UltraScalePlus/SiTCP_XCAUP_32K_BBT_V110.V"] \
  [file normalize "${origin_dir}/SiTCP_Netlist_for_Artix_UltraScalePlus/TIMER.v"] \
  [file normalize "${origin_dir}/SiTCP_Netlist_for_Artix_UltraScalePlus/WRAP_SiTCP_GMII_XCAUP_32K.V"] \
@@ -416,14 +426,15 @@ set files [list \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmTxEncoder.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmTxImpl.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8TxImpl.vhd"] \
- [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8TxImpl_7s.vhd"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8TxImpl_US.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmTx.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CbtTx.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmRxDecoder.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmRxImpl.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmRx.vhd"] \
- [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8RxImpl_7s.vhd"] \
- [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmRx_7s.vhd"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8RxImpl_US.vhd"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/CdcmRx_US.vhd"] \
+ [file normalize "${origin_dir}/hdl/mikumari/cbt/Cdcm8RxImpl.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CbtRx.vhd"] \
  [file normalize "${origin_dir}/hdl/mikumari/cbt/CbtLane.vhd"] \
  [file normalize "${origin_dir}/hdl/main/DelayGen.vhd"] \
@@ -532,12 +543,27 @@ set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "library" -value "mylib" -objects $file_obj
 
-set file "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl.v"
+set file "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_US_verilog.v"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "library" -value "mylib" -objects $file_obj
 
-set file "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_verilog.v"
+set file "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_US_verilog.v"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property -name "library" -value "mylib" -objects $file_obj
+
+set file "$origin_dir/hdl/mikumari/cbt/DynamicReAdjust.v"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property -name "library" -value "mylib" -objects $file_obj
+
+set file "$origin_dir/hdl/mikumari/cbt/DynamicReAdjust_US.v"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property -name "library" -value "mylib" -objects $file_obj
+
+set file "$origin_dir/hdl/mikumari/cbt/IserdesBitslip.v"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "library" -value "mylib" -objects $file_obj
@@ -686,7 +712,7 @@ set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "file_type" -value "VHDL" -objects $file_obj
 set_property -name "library" -value "mylib" -objects $file_obj
 
-set file "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_7s.vhd"
+set file "$origin_dir/hdl/mikumari/cbt/Cdcm8TxImpl_US.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "file_type" -value "VHDL" -objects $file_obj
@@ -722,13 +748,19 @@ set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "file_type" -value "VHDL" -objects $file_obj
 set_property -name "library" -value "mylib" -objects $file_obj
 
-set file "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_7s.vhd"
+set file "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl_US.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "file_type" -value "VHDL" -objects $file_obj
 set_property -name "library" -value "mylib" -objects $file_obj
 
-set file "$origin_dir/hdl/mikumari/cbt/CdcmRx_7s.vhd"
+set file "$origin_dir/hdl/mikumari/cbt/CdcmRx_US.vhd"
+set file [file normalize $file]
+set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
+set_property -name "file_type" -value "VHDL" -objects $file_obj
+set_property -name "library" -value "mylib" -objects $file_obj
+
+set file "$origin_dir/hdl/mikumari/cbt/Cdcm8RxImpl.vhd"
 set file [file normalize $file]
 set file_obj [get_files -of_objects [get_filesets sources_1] [list "*$file"]]
 set_property -name "file_type" -value "VHDL" -objects $file_obj
@@ -1070,15 +1102,6 @@ set_property -name "file_type" -value "XDC" -objects $file_obj
 set_property -name "library" -value "mylib" -objects $file_obj
 
 # Add/Import constrs file and set constrs file properties
-set file "[file normalize "$origin_dir/constrs/debug.xdc"]"
-set file_added [add_files -norecurse -fileset $obj [list $file]]
-set file "$origin_dir/constrs/debug.xdc"
-set file [file normalize $file]
-set file_obj [get_files -of_objects [get_filesets constrs_1] [list "*$file"]]
-set_property -name "file_type" -value "XDC" -objects $file_obj
-set_property -name "library" -value "mylib" -objects $file_obj
-
-# Add/Import constrs file and set constrs file properties
 set file "[file normalize "$origin_dir/constrs/gig_ethernet_pcs_pma_SFP2_example_design.xdc"]"
 set file_added [add_files -norecurse -fileset $obj [list $file]]
 set file "$origin_dir/constrs/gig_ethernet_pcs_pma_SFP2_example_design.xdc"
@@ -1089,9 +1112,7 @@ set_property -name "library" -value "mylib" -objects $file_obj
 
 # Set 'constrs_1' fileset properties
 set obj [get_filesets constrs_1]
-set_property -name "target_constrs_file" -value "[file normalize "$origin_dir/constrs/debug.xdc"]" -objects $obj
 set_property -name "target_part" -value "xcau25p-ffvb676-1-e" -objects $obj
-set_property -name "target_ucf" -value "[file normalize "$origin_dir/constrs/debug.xdc"]" -objects $obj
 
 # Create 'sim_1' fileset (if not found)
 if {[string equal [get_filesets -quiet sim_1] ""]} {
@@ -1430,3 +1451,5 @@ move_dashboard_gadget -name {drc_1} -row 2 -col 0
 move_dashboard_gadget -name {timing_1} -row 0 -col 1
 move_dashboard_gadget -name {utilization_2} -row 1 -col 1
 move_dashboard_gadget -name {methodology_1} -row 2 -col 1
+
+source user-setting.tcl
