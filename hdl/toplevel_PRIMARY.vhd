@@ -84,7 +84,6 @@ architecture Behavioral of toplevel_PRIMARY is
   signal mii_reset    : std_logic;
   signal emergency_reset  : std_logic_vector(kNumGtx-1 downto 0);
 
-  signal bct_reset    : std_logic;
   signal rst_from_bus : std_logic;
 
   signal delayed_usr_rstb : std_logic;
@@ -103,6 +102,8 @@ architecture Behavioral of toplevel_PRIMARY is
   constant kIdle      : regLeaf := (Index => 3);
   constant kNC4       : regLeaf := (Index => 4);
   constant kDummy     : regLeaf := (Index => 0);
+
+  constant kHbuPrimReset : std_logic := '1';
 
   -- MIKUMARI -----------------------------------------------------------------------------
   --constant  kPcbVersion : string:= "GN-2006-4";
@@ -278,12 +279,6 @@ attribute mark_debug of validPartnerLink  : signal is "true";
   -- FMP ---------------------------------------------------------------------
 
   -- BCT -----------------------------------------------------------------------------------
-  signal addr_LocalBus          : LocalAddressType;
-  signal data_LocalBusIn        : LocalBusInType;
-  signal data_LocalBusOut       : DataArray;
-  signal re_LocalBus            : ControlRegArray;
-  signal we_LocalBus            : ControlRegArray;
-  signal ready_LocalBus         : ControlRegArray;
 
   -- TSD -----------------------------------------------------------------------------------
   type typeTcpData is array(kNumGtx-1 downto 0) of std_logic_vector(kWidthDataTCP-1 downto 0);
@@ -318,13 +313,6 @@ attribute mark_debug of rbcp_we  : signal is "true";
 attribute mark_debug of rbcp_re  : signal is "true";
 attribute mark_debug of rbcp_rd  : signal is "true";
 attribute mark_debug of rbcp_ack  : signal is "true";
-
-attribute mark_debug of addr_LocalBus  : signal is "true";
-attribute mark_debug of data_LocalBusIn  : signal is "true";
-attribute mark_debug of data_LocalBusOut  : signal is "true";
-attribute mark_debug of re_LocalBus  : signal is "true";
-attribute mark_debug of we_LocalBus  : signal is "true";
-attribute mark_debug of ready_LocalBus  : signal is "true";
 
 
 
@@ -444,7 +432,6 @@ attribute mark_debug of ready_LocalBus  : signal is "true";
     port map(raw_pwr_on_reset, X"0FFFFFFF", clk_sys, module_ready, pwr_on_reset);
 
   user_reset      <= system_reset or rst_from_bus;
-  bct_reset       <= system_reset;
 
   NIM_OUT(1)  <= clk_slow when(DIP(kClkOut.Index) = '1') else pulseTx;
   NIM_OUT(2)  <= mod_clk  when(DIP(kClkOut.Index) = '1') else pulse_out;
@@ -592,7 +579,7 @@ u_PrimaryHeartBeatUnit : entity mylib.PrimaryHeartBeatUnit
   )    
   port map (
   -- System
-    rst               => system_reset,
+    rst               => kHbuPrimReset,
     primaryRst        => '0',
     clk               => clk_slow,
             
@@ -691,8 +678,8 @@ u_LaccpMainBlock : entity mylib.LaccpMainBlock
     existInterOut     => existInterOut,
     dataInterIn       => dataInterIn,
     validInterIn      => validInterIn,
-    dataInterOut      => open,
-    validInterOut     => open,
+    dataInterOut      => dataInterOut,
+    validInterOut     => validInterOut,
 
     -- MIKUMARI-Link
     mikuLinkUpIn      => mikumari_link_up,
@@ -718,36 +705,6 @@ u_LaccpMainBlock : entity mylib.LaccpMainBlock
     pulseRx           => pulse_out,
     pulseTypeRx       => pulse_type_out
   );
-
-  u_laccp_param : entity mylib.LACCP_parameter
-    port map (
-      rst                   => bct_reset,
-      clk                   => clk_slow,
-      TxTap                 => tap_Value_Out,
-      RxTap                 => std_logic_vector(idelayTapOut),
-      TxSerdes              => serdesOffset,
-      RxSerdes              => serdesLantencyOut,
-      Round_trip_time       => Round_trip_time,
-      TXCNTVALUEOUTInit     => CNTVALUEOUTInit_level1,
-      RXCNTVALUEOUTInit     => CNTVALUEOUTInitOut,
-      TXCNTVALUEOUT_SlaveInit => CNTVALUEOUT_slaveInit_level1,
-      RXCNTVALUEOUT_SlaveInit => CNTVALUEOUT_slaveInitOut,
-      validOffset           => validOffset,
-      hbcOffset             => hbcOffset,
-      fineOffset            => fineOffset,
-      fineOffsetLocal       => fineOffsetLocal,
-    CalibDelay        => CalibDelay,
-    CalibDelay_Out    => CalibDelay_Out,           
-            
-      -- Local Bus --
-      addrLocalBus              => addr_LocalBus,
-      dataLocalBusIn            => data_LocalBusIn, 
-      dataLocalBusOut           => data_LocalBusOut(kLACCP.ID),
-      reLocalBus                => re_LocalBus(kLACCP.ID),
-      weLocalBus                => we_LocalBus(kLACCP.ID),
-      readyLocalBus             => ready_LocalBus(kLACCP.ID)     
-      
-    );
 
     -- RCAP
  --   idelayTapIn       => idelayTapIn,

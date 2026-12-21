@@ -811,8 +811,8 @@ u_LaccpMainBlock : entity mylib.LaccpMainBlock
     existInterOut     => existInterOut,
     dataInterIn       => dataInterIn,
     validInterIn      => validInterIn,
-    dataInterOut      => open,
-    validInterOut     => open,
+    dataInterOut      => dataInterOut,
+    validInterOut     => validInterOut,
 
     -- MIKUMARI-Link
     mikuLinkUpIn      => mikumari_link_up,
